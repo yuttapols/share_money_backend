@@ -122,7 +122,8 @@ constant ใน `ErrorCode` ห้าม hardcode string กระจายอ�
   (hash) เพื่อ revoke ได้
 - Login ผิดครบ 5 ครั้งต่อ username → lock ชั่วคราว 15 นาที (`LoginAttemptService`, in-memory ต่อ instance —
   ถ้า scale เป็นหลาย instance ต้องย้ายไป shared store เช่น Redis)
-- `JwtSecretGuard` เช็คตอน startup ว่าถ้า profile ≠ `dev` ห้ามใช้ `JWT_SECRET` ค่า default เด็ดขาด (fail fast)
+- `RequiredSecretsGuard` เช็คตอน startup (ก่อนต่อ DB) ว่าตั้ง `JWT_SECRET` และ `CLOUDINARY_*` ครบทุก profile รวม `dev` —
+  ขาดตัวไหนแอปหยุดทันทีพร้อมบอกชื่อตัวแปร ห้ามใส่ค่า default ของค่าลับใน `application.yml`
 
 ## Code Style
 
